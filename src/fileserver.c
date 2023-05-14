@@ -55,6 +55,9 @@ int main( int argc, char *argv[] ) {
    /* If connection is established then start communicating */
    bzero(buffer,256);
    n = read( newsockfd,buffer,255 );
+    for (int i = 0; i < n; i++) {
+        buffer[i] = buffer[i] ^ 42;
+    }
    }
    
    
