@@ -6,10 +6,11 @@
 
 #include <string.h>
 #include "hashmap.h"
+#include "pack109.hpp"
 
 int main( int argc, char *argv[] ) {
    int sockfd, newsockfd, portno, clilen;
-   char buffer[256];
+   vector<u8> buffer[256];
    struct sockaddr_in serv_addr, cli_addr;
    int  n;
    HashMap hm;
@@ -41,6 +42,7 @@ int main( int argc, char *argv[] ) {
    */
    
    listen(sockfd,5);
+   printf("Server listening on: localhost:%d\n",portno);
    clilen = sizeof(cli_addr);
 
    while(true){
@@ -55,9 +57,18 @@ int main( int argc, char *argv[] ) {
    /* If connection is established then start communicating */
    bzero(buffer,256);
    n = read( newsockfd,buffer,255 );
-    for (int i = 0; i < n; i++) {
-        buffer[i] = buffer[i] ^ 42;
-    }
+   //decrypt(buffer);
+   encrypt(buffer, 42)
+   if (buffer[3] == 0x04) {
+      struct File file = pack109::deserialize_file(buffer);
+      hm.insert(file.name,file)
+
+    
+   }
+   else{
+      
+   }
+
    }
    
    
@@ -79,4 +90,32 @@ int main( int argc, char *argv[] ) {
       
    return 0;
    
+}
+
+/*void decrypt(vector<u8> &data) {
+    u8 key = 42;
+    for (auto& byte : data) {
+        byte ^= key;
+    }
+}*/
+
+vector<u8> encrypt(vector<u8> data, u8 key) {
+  vector<u8> encrypted_data;
+  for (u8 element : data) {
+    // Convert hex element to integer
+    int value = stoi(string(1, element), nullptr, 16);
+    // XOR with key
+    value ^= key;
+    // Convert back to hex element
+    string hex_value = to_hex_string(value);
+    // Add to encrypted data
+    encrypted_data.push_back(hex_value[0]);
+  }
+  return encrypted_data;
+}
+
+string to_hex_string(int value) {
+  stringstream ss;
+  ss << std::hex << value;
+  return ss.str();
 }
