@@ -1,7 +1,10 @@
 #include <stdio.h>
 #include <stdbool.h>
-#include "llnode.h"
+#include "llnode.hpp"
 #include <stdlib.h>
+#include <string>
+#include "pack109.hpp"
+
 
 namespace linkedlist{
 
@@ -14,17 +17,17 @@ class LinkedList {
     size_t length;
     LinkedList();
     ~LinkedList();
-    size_t insertAtTail(String key,File item);
-    size_t insertAtHead(String key,File item);
-    size_t insertAtIndex(size_t index, String key,File item);
+    size_t insertAtTail(string key,File item);
+    size_t insertAtHead(string key,File item);
+    size_t insertAtIndex(size_t index, string key,File item);
     File removeTail();
     void printList();
     File removeHead();
     File removeAtIndex(size_t index);
-    bool containsItem(String key);
-    File itemAtKey(String key);
-    File remove(String key);
-    void insert(String key, FIle item);
+    bool containsItem(string key);
+    File itemAtKey(string key);
+    File remove(string key);
+    void insert(string key, File item);
 };
 
     
@@ -52,7 +55,7 @@ class LinkedList {
 
 
    
-    size_t LinkedList::insertAtTail(String key,File item)
+    size_t LinkedList::insertAtTail(string key,File item)
     {
         Node* node = new Node(key,item);
         if (node == NULL) {
@@ -71,7 +74,7 @@ class LinkedList {
     }
 
    
-    bool LinkedList::containsItem(String key)
+    bool LinkedList::containsItem(string key)
     {
         Node* current = this->head;
         for(int i=0;i<this->length;i++)
@@ -86,7 +89,7 @@ class LinkedList {
     }
 
    
-    size_t LinkedList::insertAtHead(String key,File item)
+    size_t LinkedList::insertAtHead(string key,File item)
     {
         Node* node = new Node(key,item);
         if (node == NULL) {
@@ -104,7 +107,7 @@ class LinkedList {
         return 0;
     }
 
-    size_t LinkedList::insertAtIndex(size_t index, String key,File item)
+    size_t LinkedList::insertAtIndex(size_t index, string key,File item)
     {
         if(index==0)
         {
@@ -134,7 +137,7 @@ class LinkedList {
         if(this->tail == NULL) 
         {	
             // List is Empty	
-            return 0;
+            return item;
         }
         else 
         {
@@ -163,7 +166,7 @@ class LinkedList {
         if(this->head == NULL) 
         {	
             // List is Empty	
-            return 0;
+            return item;
         } 
         else 
         {
@@ -177,11 +180,11 @@ class LinkedList {
     }
 
     
-    File LinkedList::remove(String key)
+    File LinkedList::remove(string key)
     {
         int index = -1;
         
-        File  temp = nullptr;
+        File  temp;
         Node* current = this->head;
         for(int i=0;i<this->length;i++)
         {
@@ -202,10 +205,10 @@ class LinkedList {
 
    
     File LinkedList::removeAtIndex(size_t index)
-    {
+    {   File returnVal;
         if (index < 0 || index >= this->length)
         {
-            return 0;
+            return returnVal;
         }
         if (index == 0)
         {
@@ -221,25 +224,26 @@ class LinkedList {
         {
             if (i + 1 == index)
             {
-                File returnVal = cN->next->item;
+                returnVal = cN->next->item;
                 free(cN->next);
                 cN->next = cN->next->next;
                 this->length--;
                 return returnVal;
             }
         }
-        return 0;
+        return returnVal;
     }
 
 
     
-    File LinkedList::itemAtKey(String key)
+    File LinkedList::itemAtKey(string key)
     {
 
 
         
         
         Node* current = this->head;
+        File file;
         for(int i=0;i<this->length;i++)
         {
             
@@ -254,7 +258,7 @@ class LinkedList {
                 break;
             }
         }
-        return nullptr;
+        return file;
     }
 
 
@@ -269,7 +273,7 @@ class LinkedList {
         Node* cP = this->head;
         for (size_t i = 0; i < limit; i++)
         {
-            printf("%d -> ", cP->item);
+            //printf("%d -> ", cP->item);
             cP = cP->next;
         }
     }

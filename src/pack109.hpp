@@ -1,5 +1,9 @@
 #include <vector>
+#include <stdio.h>
+#include <cstring>
+#include <arpa/inet.h>
 #include <string>
+
 
 #ifndef PACK109_HPP
 #define PACK109_HPP
@@ -35,7 +39,7 @@ typedef std::string string;
 struct File {
   
   string name;
-  vector<u8> bytes;
+  std::vector<u8> bytes;
 };
 
 struct Request {
@@ -246,9 +250,9 @@ struct File pack109::deserialize_file(vec bytes) {
   }
   u8 name_len = bytes[17];
   vec namev = slice(bytes, 16, 16+name_len+1);
-  String name = deserialize_string(namev);
+  string name = deserialize_string(namev);
   vec bytesv = slice(bytes, 17+name_len+8, bytes.size()-1);
-  vector<u8> vec=deserialize_vec_u8(bytesv);
+  std::vector<u8> vec=deserialize_vec_u8(bytesv);
   
   struct File deserialized_file = {name,vec};
   return deserialized_file;
@@ -286,10 +290,10 @@ struct Request pack109::deserialize_request(vec bytes) {
   }
   
   vec namev = slice(bytes, 19, bytes.size()-1);
-  String name = deserialize_string(namev);
+  string name = deserialize_string(namev);
  
   
-  struct File deserialized_request = {name};
+  struct Request deserialized_request = {name};
   return deserialized_request;
 }
 
