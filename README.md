@@ -194,11 +194,14 @@ Here are some questions to answer during your video:
 
 You can use Zoom to do this, [here is a link][3] to some instructions. You don't have to record your face, only your voice and the screen. Go through your code and explain how you the important parts (important is subjective here. Usually the important bits are the ones you spent the most time on or had the most difficulty with). Your goal with this section is to convince me you know what you are talking about, so I want you to do this without reading a script or written answer. When you are done, upload your recording to your final exam repository.
 
-Recording Link(s):
+Recording Link(s): https://drive.google.com/file/d/1SqXr3YZ1cBV_h9OJDl3RpUQaQMq4f4qV/view?usp=share_link
 
 ## Works Cited
 
 Include a list of websites and resources you used to complete this exam. Make a numbered list, and at the place where you used this resource cite it using [reference style links in Markdown][1] (See this Readme's source for an example. It's invisible in the rendered document, but there are a number of links below this paragraph).
+* https://www.tutorialspoint.com/unix_sockets/socket_server_example.htm#
+* homework-6 solution
+* homework-7 solution
 
 [0]: https://studentaffairs.lehigh.edu/content/code-conduct
 [1]: https://www.markdownguide.org/basic-syntax#reference-style-links

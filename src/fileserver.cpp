@@ -13,20 +13,6 @@
 
 
 
-/*std::vector<u8> encrypt(std::vector<u8> data, u8 key) {
-  std::vector<u8> encrypted_data;
-  for (u8 element : data) {
-    // Convert hex element to integer
-    int value = stoi(string(1, element), nullptr, 16);
-    // XOR with key
-    value ^= key;
-    // Convert back to hex element
-    string hex_value = to_hex_string(value);
-    // Add to encrypted data
-    encrypted_data.push_back(hex_value[0]);
-  }
-  return encrypted_data;
-}*/
 std::vector<u8> binary_to_hex(const std::vector<u8>& input) {
     std::vector<u8> output;
     std::ostringstream oss;
@@ -54,7 +40,7 @@ std::vector<u8> hex_to_binary(const std::vector<u8>& input) {
 int main( int argc, char *argv[] ) {
    int sockfd, newsockfd, portno;
    socklen_t clilen;
-   std::vector<u8> buffer(256);
+   std::vector<u8> buffer(500);
    struct sockaddr_in serv_addr, cli_addr;
    int  n;
    HashMap hm;
@@ -102,7 +88,7 @@ int main( int argc, char *argv[] ) {
    
    /* If connection is established then start communicating */
    bzero(buffer.data(),256);
-   n = read( newsockfd,buffer.data(),255);
+   n = read( newsockfd,buffer.data(),500);
    
    printf("------------------------------\n");
    printf("Reading %d bytes\n",n);
